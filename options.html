@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Outlook Checker</title>
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 16px; min-width: 360px; }
+  label { display: block; margin: 12px 0 4px; font-weight: 600; }
+  select, button { font: inherit; padding: 4px 8px; }
+  .hint { color: #666; margin-top: 4px; }
+</style>
+<label for="origin">Outlook address</label>
+<select id="origin"></select>
+<div class="hint" id="detected"></div>
+
+<label for="scope">Count unread in</label>
+<select id="scope">
+  <option value="all">All folders (excluding Deleted, Junk, Drafts, Sent)</option>
+  <option value="inbox">Inbox only</option>
+</select>
+<div class="hint">Only folders visible in the folder pane are counted.</div>
+
+<label><input type="checkbox" id="keepTab"> Keep a pinned Outlook tab open in the background</label>
+<div class="hint">Needed to read the unread count when you have no Outlook tab open.</div>
+
+<script src="options.js"></script>

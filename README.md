@@ -46,3 +46,5 @@ counting scope, and the pinned tab.
 ## License
 
 MIT
+
+See also [PRIVACY.md](PRIVACY.md) and [PERMISSIONS.md](PERMISSIONS.md).

@@ -1,4 +1,4 @@
-const INBOX_NAMES = /^(inbox|skrzynka odbiorcza|odebrane|posteingang|boîte de réception|bandeja de entrada)\b/i;
+const INBOX_NAMES = /^(inbox|skrzynka odbiorcza|odebrane|posteingang|boîte de réception|bandeja de entrada|posta in arrivo|caixa de entrada|postvak in|inkorgen|doručená pošta|входящие)\b/i;
 
 function inboxUnread() {
   const items = document.querySelectorAll('[role="treeitem"]');
@@ -12,8 +12,15 @@ function inboxUnread() {
   return null; // folder pane not rendered (yet)
 }
 
-// not "new mail": skipped when summing all folders
-const EXCLUDED = /^(deleted items|elementy usunięte|usunięte elementy|junk email|wiadomości-śmieci|wiadomości-śmieci|spam|drafts|wersje robocze|sent items|elementy wysłane)$/i;
+// folders that are not "new mail"; editable in options
+const DEFAULT_EXCLUDED = [
+  "Deleted Items", "Junk Email", "Drafts", "Sent Items",
+  "Elementy usunięte", "Wiadomości-śmieci", "Wersje robocze", "Elementy wysłane",
+  "Gelöschte Elemente", "Junk-E-Mail", "Entwürfe", "Gesendete Elemente",
+  "Éléments supprimés", "Courrier indésirable", "Brouillons", "Éléments envoyés",
+  "Elementos eliminados", "Correo no deseado", "Borradores", "Elementos enviados",
+];
+let excluded = new Set(DEFAULT_EXCLUDED.map((n) => n.toLowerCase()));
 
 function allUnread() {
   const seen = new Map(); // name -> unread; dedupes Favourites vs. the folder tree
@@ -24,7 +31,7 @@ function allUnread() {
     if (cut < 0) continue;
     const name = t.slice(0, cut);
     if (INBOX_NAMES.test(name)) inboxFound = true;
-    if (EXCLUDED.test(name)) continue;
+    if (excluded.has(name.toLowerCase())) continue;
     const m = t.match(/\(([\d.,\s\u00a0]+)\s+[^)\d]+\)\s*$/);
     seen.set(name, m ? parseInt(m[1].replace(/\D/g, ""), 10) : 0);
   }
@@ -33,13 +40,16 @@ function allUnread() {
 }
 
 let scope = "all";
-chrome.storage.local.get("scope").then((r) => {
+const applyExcluded = (list) => (excluded = new Set((list ?? DEFAULT_EXCLUDED).map((n) => n.trim().toLowerCase()).filter(Boolean)));
+chrome.storage.local.get(["scope", "excluded"]).then((r) => {
   scope = r.scope ?? "all";
+  applyExcluded(r.excluded);
   report();
 });
 chrome.storage.onChanged.addListener((ch) => {
-  if (!ch.scope) return;
-  scope = ch.scope.newValue ?? "all";
+  if (!ch.scope && !ch.excluded) return;
+  if (ch.scope) scope = ch.scope.newValue ?? "all";
+  if (ch.excluded) applyExcluded(ch.excluded.newValue);
   last = undefined;
   report();
 });

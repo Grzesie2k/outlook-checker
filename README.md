@@ -17,7 +17,7 @@ a notification when it grows. Nothing leaves your browser; settings are stored
 locally with `chrome.storage`.
 
 Because it parses the Outlook UI, it can break when Outlook changes its markup.
-Folder names are matched in English and Polish.
+Folder names are recognised in several languages (English, Polish, German, French, Spanish and others for the Inbox); the list of ignored folders is editable in the options.
 
 ## Install
 

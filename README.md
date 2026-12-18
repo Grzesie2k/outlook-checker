@@ -1,5 +1,7 @@
 # Outlook Checker
 
+![Outlook Checker](docs/images/banner.png)
+
 A small Chrome (Manifest V3) extension that shows an unread-mail badge and
 notifications for Outlook on the web, like Checker Plus for Gmail.
 
@@ -41,7 +43,9 @@ Supported addresses: `outlook.office.com`, `outlook.office365.com`,
 ## Options
 
 Right-click the icon, then **Options**: Outlook address (auto-detect or fixed),
-counting scope, and the pinned tab.
+counting scope, the pinned tab and the list of ignored folders.
+
+![Options page](docs/images/options.png)
 
 ## License
 

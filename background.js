@@ -114,9 +114,12 @@ async function openOutlook() {
 
 chrome.action.onClicked.addListener(openOutlook);
 
+let menuSetup = Promise.resolve();
 function setupMenu() {
-  chrome.contextMenus.removeAll(() => {
-    chrome.contextMenus.create({ id: "markAllRead", title: "Mark all as read", contexts: ["action"] });
+  // serialized: overlapping calls would hit "duplicate id"
+  menuSetup = menuSetup.then(async () => {
+    await chrome.contextMenus.removeAll();
+    chrome.contextMenus.create({ id: "markAllRead", title: "Mark all as read", contexts: ["action"] }, () => void chrome.runtime.lastError);
   });
 }
 
